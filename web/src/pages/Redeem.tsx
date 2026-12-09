@@ -97,6 +97,7 @@ export function Redeem() {
   }
   const submit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
+    if (!account.ready || missing) return
     const email = new FormData(e.currentTarget).get('email') as string
     if (ME_URL) signIn(email)
     else setSentTo(email)

@@ -9,8 +9,6 @@ import type { Signer } from '../../supabase/functions/_shared/pass.ts'
 // Devnet allows localhost; mainnet is for the deployed app. They give the same email different keys.
 const config = {
   web3AuthOptions: {
-    // Attendees only ever use the embedded account; don't list browser wallets.
-    modalConfig: { hideWalletDiscovery: true },
     clientId: import.meta.env.VITE_WEB3AUTH_CLIENT_ID,
     web3AuthNetwork: import.meta.env.VITE_WEB3AUTH_NETWORK === 'mainnet' ? WEB3AUTH_NETWORK.SAPPHIRE_MAINNET : WEB3AUTH_NETWORK.SAPPHIRE_DEVNET,
   },
